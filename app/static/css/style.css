@@ -1,3 +1,7 @@
+/* ==================================================
+   CONFIGURAÇÕES GERAIS
+================================================== */
+
 * {
     box-sizing: border-box;
 }
@@ -10,7 +14,9 @@ body {
 }
 
 
-
+/* ==================================================
+   NAVBAR
+================================================== */
 
 .navbarp {
     background-color: #1f2a24;
@@ -19,8 +25,15 @@ body {
 
 .logo-navbar {
     color: #e6c27a !important;
-    font-size: 1.7rem;
-    font-weight: 700;
+    font-size: 1.5rem;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.logo-img-navbar {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
 }
 
 .navbarp .nav-link {
@@ -38,15 +51,15 @@ body {
 }
 
 
-
+/* ==================================================
+   HERO
+================================================== */
 
 .hero {
     min-height: 350px;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     text-align: center;
 
     background:
@@ -86,6 +99,9 @@ body {
 }
 
 
+/* ==================================================
+   CONTAINER E SEÇÕES
+================================================== */
 
 .container-b {
     max-width: 1200px;
@@ -120,6 +136,9 @@ body {
 }
 
 
+/* ==================================================
+   CARDS DE PATRIMÔNIOS / MATÉRIAS
+================================================== */
 
 .card-monumento {
     height: 450px;
@@ -140,7 +159,7 @@ body {
 }
 
 
-/* IMAGEM */
+/* IMAGEM DOS CARDS */
 
 .card-monumento > img {
     width: 100%;
@@ -150,7 +169,7 @@ body {
 }
 
 
-/* CONTEÚDO */
+/* CONTEÚDO DOS CARDS */
 
 .card-conteudo {
     padding: 20px;
@@ -186,23 +205,23 @@ body {
     -webkit-box-orient: vertical;
 }
 
+
+/* ==================================================
+   BOTÕES DOS CARDS
+================================================== */
+
 .btn-card {
     margin-top: auto;
     align-self: flex-start;
     flex-shrink: 0;
 }
 
-
-
 .btn-card {
     display: inline-block;
-
     margin-top: 8px;
-
     color: #1f2a24;
     font-weight: bold;
     text-decoration: none;
-
     transition: 0.3s;
 }
 
@@ -211,71 +230,23 @@ body {
 }
 
 
-
+/* ==================================================
+   QUIZ - CAIXA
+================================================== */
 
 .caixa-quiz {
     max-width: 800px;
     margin: auto;
-
     padding: 35px;
-
     background-color: white;
-
     border-radius: 12px;
-
     box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
 }
 
-.pergunta {
-    font-size: 1.1rem;
-}
 
-.opcoes {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    margin-top: 25px;
-}
-
-.btn-resposta {
-    padding: 12px 18px;
-
-    border: 1px solid #ddd;
-    border-radius: 8px;
-
-    background-color: #f8f8f8;
-
-    text-align: left;
-
-    transition: 0.3s;
-}
-
-.btn-resposta:hover {
-    background-color: #e6c27a;
-    border-color: #e6c27a;
-}
-
-
-
-@media (max-width: 768px) {
-
-    .hero {
-        min-height: 300px;
-    }
-
-    .hero h1 {
-        font-size: 2rem;
-    }
-
-    .container-b {
-        padding: 50px 15px;
-    }
-
-    .card-monumento > img {
-        height: 200px;
-    }
-
-}
+/* ==================================================
+   QUIZ - CONTAINER
+================================================== */
 
 .quiz-container {
     max-width: 800px;
@@ -299,6 +270,11 @@ body {
     border-radius: 15px;
     box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
 }
+
+
+/* ==================================================
+   QUIZ - PERGUNTAS E OPÇÕES
+================================================== */
 
 .pergunta {
     font-size: 24px;
@@ -328,6 +304,11 @@ body {
     transform: scale(1.02);
 }
 
+
+/* ==================================================
+   QUIZ - FEEDBACK
+================================================== */
+
 #mensagem-feedback {
     margin-top: 25px;
     padding: 15px;
@@ -349,88 +330,605 @@ body {
     display: none;
 }
 
-.rodape {
-  --rodape-verde-escuro: #1e2924;
-  --rodape-verde-medio: #2a3832;
-  --rodape-dourado: #e8b95a;
-  --rodape-texto: #d9dfdb;
-  --rodape-texto-suave: #98a59e;
 
-  box-sizing: border-box;
-  background: var(--rodape-verde-escuro);
-  color: var(--rodape-texto);
-  padding: 56px 24px 0;
-  border-top: 3px solid var(--rodape-dourado);
-  font-family: "Segoe UI", system-ui, sans-serif;
+/* ==================================================
+   RODAPÉ
+================================================== */
+
+.rodape {
+    --rodape-verde-escuro: #1e2924;
+    --rodape-verde-medio: #2a3832;
+    --rodape-dourado: #e8b95a;
+    --rodape-texto: #d9dfdb;
+    --rodape-texto-suave: #98a59e;
+
+    box-sizing: border-box;
+    background: var(--rodape-verde-escuro);
+    color: var(--rodape-texto);
+    padding: 56px 24px 0;
+    border-top: 3px solid var(--rodape-dourado);
+    font-family: "Segoe UI", system-ui, sans-serif;
 }
 
 .rodape__grade {
-  max-width: 1100px;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: 1.6fr 1fr 1fr;
-  gap: 40px;
-  padding-bottom: 40px;
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1fr;
+    gap: 40px;
+    padding-bottom: 40px;
 }
 
 .rodape__marca {
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: var(--rodape-dourado);
-  margin: 0 0 12px;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--rodape-dourado);
+    margin: 0 0 12px;
 }
 
 .rodape__desc {
-  margin: 0;
-  max-width: 38ch;
-  line-height: 1.6;
-  color: var(--rodape-texto-suave);
+    margin: 0;
+    max-width: 38ch;
+    line-height: 1.6;
+    color: var(--rodape-texto-suave);
 }
 
 .rodape__titulo {
-  margin: 0 0 14px;
-  font-size: 1rem;
-  color: #fff;
+    margin: 0 0 14px;
+    font-size: 1rem;
+    color: #fff;
 }
 
 .rodape__lista {
-  list-style: none;
-  margin: 0;
-  padding: 0;
+    list-style: none;
+    margin: 0;
+    padding: 0;
 }
 
 .rodape__item + .rodape__item {
-  margin-top: 10px;
+    margin-top: 10px;
 }
 
 .rodape__link {
-  color: var(--rodape-texto);
-  text-decoration: none;
+    color: var(--rodape-texto);
+    text-decoration: none;
 }
 
 .rodape__link:hover {
-  color: var(--rodape-dourado);
-  text-decoration: underline;
+    color: var(--rodape-dourado);
+    text-decoration: underline;
 }
 
 .rodape__link:focus-visible {
-  outline: 2px solid var(--rodape-dourado);
-  outline-offset: 3px;
-  border-radius: 2px;
+    outline: 2px solid var(--rodape-dourado);
+    outline-offset: 3px;
+    border-radius: 2px;
 }
 
 .rodape__base {
-  background: var(--rodape-verde-medio);
-  margin: 0 -24px;
-  padding: 18px 24px;
-  text-align: center;
-  font-size: 0.875rem;
-  color: var(--rodape-texto-suave);
+    background: var(--rodape-verde-medio);
+    margin: 0 -24px;
+    padding: 18px 24px;
+    text-align: center;
+    font-size: 0.875rem;
+    color: var(--rodape-texto-suave);
+}
+
+/* ==================================================
+   PÁGINA SOBRE O PROJETO
+================================================== */
+
+.pagina-sobre .sobre-hero {
+    min-height: 430px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #1f1f1f 0%, #292929 55%, #3a3020 100%);
+    color: white;
+}
+
+.pagina-sobre .sobre-hero::before {
+    content: "";
+    position: absolute;
+    width: 450px;
+    height: 450px;
+    border: 1px solid rgba(230, 194, 122, 0.25);
+    border-radius: 50%;
+    right: -120px;
+    top: -100px;
+}
+
+.pagina-sobre .sobre-hero::after {
+    content: "";
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border: 1px solid rgba(230, 194, 122, 0.15);
+    border-radius: 50%;
+    right: 80px;
+    bottom: -190px;
+}
+
+.pagina-sobre .sobre-hero .container {
+    position: relative;
+    z-index: 2;
+}
+
+.pagina-sobre .sobre-hero .categoria {
+    color: #e6c27a;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.pagina-sobre .sobre-hero h1 {
+    max-width: 850px;
+    margin: 15px 0;
+    font-size: clamp(2.4rem, 5vw, 4.2rem);
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+.pagina-sobre .sobre-hero p {
+    max-width: 650px;
+    margin: 0;
+    color: #d5d5d5;
+    font-size: 1.1rem;
+    line-height: 1.8;
+}
+
+
+/* ==================================================
+   SOBRE O PROJETO
+================================================== */
+
+.pagina-sobre .sobre-projeto {
+    padding: 100px 0;
+    background: #fff;
+}
+
+.pagina-sobre .sobre-projeto .categoria,
+.pagina-sobre .sobre-importancia .categoria,
+.pagina-sobre .sobre-patrimonios .categoria {
+    color: #9b7435;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.pagina-sobre .sobre-projeto h2,
+.pagina-sobre .sobre-importancia h2,
+.pagina-sobre .sobre-patrimonios h2 {
+    margin: 10px 0 25px;
+    color: #222;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.pagina-sobre .sobre-projeto p,
+.pagina-sobre .sobre-patrimonios p {
+    color: #666;
+    font-size: 1rem;
+    line-height: 1.8;
+}
+
+
+/* ==================================================
+   DESTAQUE
+================================================== */
+
+.pagina-sobre .sobre-destaque {
+    position: relative;
+    padding: 45px;
+    background: linear-gradient(145deg, #f8f4eb, #eee4d0);
+    border-radius: 18px;
+    border-left: 5px solid #e6c27a;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+}
+
+.pagina-sobre .sobre-destaque::before {
+    content: "“";
+    position: absolute;
+    top: 5px;
+    right: 30px;
+    color: rgba(155, 116, 53, 0.15);
+    font-size: 7rem;
+    font-family: Georgia, serif;
+    line-height: 1;
+}
+
+.pagina-sobre .sobre-destaque h3 {
+    position: relative;
+    margin-bottom: 15px;
+    color: #333;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.pagina-sobre .sobre-destaque p {
+    position: relative;
+    margin: 0;
+    color: #5f5f5f;
+    font-size: 1.05rem;
+    line-height: 1.8;
+}
+
+
+/* ==================================================
+   IMPORTÂNCIA DA MEMÓRIA
+================================================== */
+
+.pagina-sobre .sobre-importancia {
+    padding: 100px 0;
+    background: #f7f7f7;
+}
+
+.pagina-sobre .sobre-importancia .text-center > p {
+    max-width: 650px;
+    margin: 0 auto;
+    color: #777;
+    line-height: 1.7;
+}
+
+
+/* ==================================================
+   CARDS DA PÁGINA SOBRE
+================================================== */
+
+.pagina-sobre .sobre-card {
+    height: 100%;
+    padding: 35px 30px;
+    background: #fff;
+    border-radius: 15px;
+    border: 1px solid #eee;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.pagina-sobre .sobre-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+}
+
+.pagina-sobre .sobre-card h3 {
+    margin-bottom: 15px;
+    color: #9b7435;
+    font-size: 1.35rem;
+    font-weight: 700;
+}
+
+.pagina-sobre .sobre-card p {
+    margin: 0;
+    color: #666;
+    line-height: 1.7;
+}
+
+
+/* ==================================================
+   PATRIMÔNIOS
+================================================== */
+
+.pagina-sobre .sobre-patrimonios {
+    padding: 100px 0;
+    background: #fff;
+}
+
+.pagina-sobre .sobre-patrimonios .btn-card {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 12px 22px;
+    color: #fff;
+    background: #9b7435;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+.pagina-sobre .sobre-patrimonios .btn-card:hover {
+    color: #fff;
+    background: #7d5d2c;
+    transform: translateY(-2px);
+}
+
+
+/* ==================================================
+   FRASE DE DESTAQUE
+================================================== */
+
+.pagina-sobre .sobre-frase {
+    position: relative;
+    padding: 60px 45px;
+    background: #222;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+}
+
+.pagina-sobre .sobre-frase::before {
+    content: "";
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    border: 1px solid rgba(230, 194, 122, 0.25);
+    border-radius: 50%;
+    right: -70px;
+    top: -70px;
+}
+
+.pagina-sobre .sobre-frase p {
+    position: relative;
+    z-index: 2;
+    margin: 0;
+    color: #e6c27a;
+    font-family: Georgia, serif;
+    font-size: clamp(1.5rem, 3vw, 2.1rem);
+    font-style: italic;
+    line-height: 1.5;
+}
+
+/* ==================================================
+   URL DINÂMICA
+================================================== */
+
+.pagina-materia {
+    min-height: 100vh;
+    padding: 80px 0 100px;
+}
+
+.pagina-materia .container {
+    max-width: 1000px;
+}
+
+/* Cabeçalho */
+
+.cabecalho-materia {
+    max-width: 850px;
+    margin-bottom: 45px;
+}
+
+.pagina-materia .categoria {
+    display: inline-block;
+    margin-bottom: 10px;
+    padding: 7px 16px;
+    background: #1f2a24;
+    color: #e6c27a;
+    border-radius: 30px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 10px;
+}
+
+.titulo-materia {
+    margin: 0;
+    color: #1f2a24;
+    font-size: clamp(2.2rem, 5vw, 4rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -1px;
+}
+
+/* Imagem */
+
+.imagem-materia-wrapper {
+    width: 100%;
+    height: 500px;
+    margin: 0 auto 55px;
+    overflow: hidden;
+    border-radius: 18px;
+    background: #ddd;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+}
+
+.imagem-materia {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.imagem-materia-wrapper:hover .imagem-materia {
+    transform: scale(1.03);
+}
+
+/* Texto */
+
+.texto-materia {
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 0 10px;
+    color: #3f3b35;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.18rem;
+    line-height: 2;
+}
+
+/* Caso o texto venha com quebras de linha */
+
+.texto-materia p {
+    margin: 0 0 25px;
+    white-space: pre-line;
+}
+
+/* Primeira letra */
+
+.texto-materia p::first-letter {
+    font-size: 3.8rem;
+    font-weight: bold;
+    color: #9b7435;
+    float: left;
+    line-height: 0.85;
+    padding-right: 8px;
+    padding-top: 8px;
+}
+
+/* Voltar */
+
+.voltar-materias {
+    max-width: 780px;
+    margin: 55px auto 0;
+    padding-top: 25px;
+    border-top: 1px solid #d8d2c5;
+}
+
+.voltar-materias a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #1f2a24;
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.voltar-materias a:hover {
+    color: #9b7435;
+    transform: translateX(-4px);
+}
+
+
+
+/* ==================================================
+   RESPONSIVIDADE
+================================================== */
+
+@media (max-width: 768px) {
+
+    .hero {
+        min-height: 300px;
+    }
+
+    .hero h1 {
+        font-size: 2rem;
+    }
+
+    .container-b {
+        padding: 50px 15px;
+    }
+
+    .card-monumento > img {
+        height: 200px;
+    }
+
 }
 
 @media (max-width: 720px) {
-  .rodape__grade {
-    grid-template-columns: 1fr;
-    gap: 28px;
-  }
+
+    .rodape__grade {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+}
+
+@media (max-width: 991px) {
+
+    .pagina-sobre .sobre-hero {
+        min-height: 380px;
+    }
+
+    .pagina-sobre .sobre-projeto,
+    .pagina-sobre .sobre-importancia,
+    .pagina-sobre .sobre-patrimonios {
+        padding: 70px 0;
+    }
+
+    .pagina-sobre .sobre-destaque {
+        margin-top: 15px;
+    }
+
+}
+
+@media (max-width: 576px) {
+
+    .pagina-sobre .sobre-hero {
+        min-height: 360px;
+    }
+
+    .pagina-sobre .sobre-hero h1 {
+        font-size: 2.3rem;
+    }
+
+    .pagina-sobre .sobre-hero p {
+        font-size: 1rem;
+    }
+
+    .pagina-sobre .sobre-projeto,
+    .pagina-sobre .sobre-importancia,
+    .pagina-sobre .sobre-patrimonios {
+        padding: 55px 0;
+    }
+
+    .pagina-sobre .sobre-destaque {
+        padding: 30px 25px;
+    }
+
+    .pagina-sobre .sobre-card {
+        padding: 30px 25px;
+    }
+
+    .pagina-sobre .sobre-frase {
+        padding: 45px 30px;
+    }
+
+    @media (max-width: 768px) {
+
+    .pagina-materia {
+        padding: 55px 0 70px;
+    }
+
+    .cabecalho-materia {
+        margin-bottom: 30px;
+    }
+
+    .titulo-materia {
+        font-size: 2.3rem;
+    }
+
+    .imagem-materia-wrapper {
+        height: 350px;
+        margin-bottom: 40px;
+        border-radius: 12px;
+    }
+
+    .texto-materia {
+        font-size: 1.08rem;
+        line-height: 1.8;
+        padding: 0;
+    }
+
+    .texto-materia::first-letter {
+        font-size: 3rem;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .pagina-materia {
+        padding: 40px 0 60px;
+    }
+
+    .titulo-materia {
+        font-size: 2rem;
+    }
+
+    .imagem-materia-wrapper {
+        height: 260px;
+    }
+
+    .pagina-materia .categoria {
+        font-size: 0.65rem;
+    }
+
+    .texto-materia {
+        font-size: 1rem;
+        line-height: 1.75;
+    }
+}
 }

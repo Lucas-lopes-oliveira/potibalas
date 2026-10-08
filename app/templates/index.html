@@ -12,9 +12,12 @@
   <header class="cabecalho">
 
     <nav class="navbar navbar-expand-lg navbarp">
-      <div class="container">
+      <div class="container-fluid">
 
         <a class="navbar-brand logo-navbar" href="/">
+          <img src="../static/uploads/logo2.png" 
+          alt="Logo do site Potibala's" 
+          class="logo-img-navbar">
           Potibala's
         </a>
 
@@ -29,7 +32,7 @@
           <span class="navbar-toggler-icon"></span>
         </button>
 
-        <div class="collapse navbar-collapse ms-auto" id="navbarSupportedContent">
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
 
           <ul class="navbar-nav mb-2 mb-lg-0 ms-auto">
 
@@ -46,7 +49,7 @@
             </li>
 
             <li class="nav-item">
-              <a class="nav-link" href="#sobre">Sobre o projeto</a>
+              <a class="nav-link" href="/sobre">Sobre o projeto</a>
             </li>
 
             {% if session.get("usuario_id") %}

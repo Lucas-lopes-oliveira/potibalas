@@ -95,7 +95,7 @@
         <div class="row">
             {% for materia in materias %}
                 <div class="col-md-4 mb-4">
-                    <div class="card h-100">
+                    <div class="card h-100 card-monumento">
                         {% if materia.imagem %}
                             <img src="{{ url_for('static', filename='uploads/' + materia.imagem) }}" alt="{{ materia.titulo }}">
                         {% endif %}

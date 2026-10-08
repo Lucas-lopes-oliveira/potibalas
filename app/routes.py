@@ -303,3 +303,8 @@ def area_usuario():
 
     usuario = Usuario.query.get_or_404(session["usuario_id"])
     return render_template("area_usuario.html", usuario=usuario)
+
+#sobre 
+@main.route('/sobre')
+def sobre():
+    return render_template('sobre.html')
