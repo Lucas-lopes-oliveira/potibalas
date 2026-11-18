@@ -46,10 +46,6 @@
             </li>
 
             <li class="nav-item">
-              <a class="nav-link" href="/materias">Matérias</a>
-            </li>
-
-            <li class="nav-item">
               <a class="nav-link" href="#sobre">Sobre o projeto</a>
             </li>
 
@@ -99,10 +95,17 @@
             </div>
 
             <div class="voltar-materias">
+                {% if session.get("usuario_tipo") == "admin" %}
+                    
+                        <a href="{{ url_for('main.listar_materias', id=materia.id) }}">
+                            ← Voltar para lista de matérias
+                        </a>
+                {% endif %}
                 <a href="/#patrimonios">
                     ← Voltar
                 </a>
             </div>
+            
         </div>
     </main>
 
