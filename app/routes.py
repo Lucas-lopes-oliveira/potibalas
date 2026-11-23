@@ -1,6 +1,6 @@
 from flask import Blueprint, current_app, render_template, url_for, redirect, request
 from .models import Materia, Pergunta, Usuario, db 
-import uuid
+import uuid, os
 from werkzeug.security import generate_password_hash, check_password_hash
 from werkzeug.utils import secure_filename
 from flask import session
