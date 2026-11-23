@@ -42,10 +42,6 @@
             </li>
 
             <li class="nav-item">
-              <a class="nav-link" href="/quiz">Quiz</a>
-            </li>
-
-            <li class="nav-item">
               <a class="nav-link" href="#sobre">Sobre o projeto</a>
             </li>
 
@@ -68,49 +64,172 @@
   </header>  
 
 
-    <main class="pagina-materia">
-        <div class="container">
-            <div class="cabecalho-materia">
+    
+  <main class="pagina-materia">
+      <div class="container">
+          <div class="cabecalho-materia">
+              <h1 class="titulo-materia">
+                  {{ materia.titulo }}
+              </h1>
 
-                <h1 class="titulo-materia">
-                    {{ materia.titulo }}
-                </h1>
+              <span class="categoria">
+                  {{ materia.categoria }}
+              </span>
+          </div>
 
-                <span class="categoria">
-                    {{ materia.categoria }}
-                </span>
-            </div>
+          {% if materia.imagem %}
+              <div class="imagem-materia-wrapper">
+                  <img class="imagem-materia"
+                      src="{{ url_for('static', filename='uploads/' + materia.imagem) }}"
+                      alt="{{ materia.titulo }}"
+                  >
+              </div>
+          {% endif %}
 
-            {% if materia.imagem %}
-                <div class="imagem-materia-wrapper">
-                    <img class="imagem-materia"
-                        src="{{ url_for('static', filename='uploads/' + materia.imagem) }}"
-                        alt="{{ materia.titulo }}"
-                    >
+          {% if materia.audio %}
+              <section class="midia-materia">
+                  <h2>{{ materia.legenda_audio }}</h2>
+
+                  <div class="audio-wrapper">
+                      <audio controls>
+                          <source src="{{ url_for('static', filename='uploads/' + materia.audio) }}">
+                          Seu navegador não suporta a reprodução de áudio.
+                      </audio>
+                  </div>
+              </section>
+          {% endif %}
+
+          <div class="texto-materia">
+              <p>{{ materia.texto }}</p>
+          </div>
+
+         
+          {% if materia.video %}
+              <section class="midia-materia">
+                  {% if materia.legenda_video %}
+                      <h2>
+                          {{ materia.legenda_video }}
+                      </h2>
+                  {% endif %}
+
+                  <div class="video-wrapper">
+
+                      {% if materia.video.startswith('http') %}
+
+                          {% set video_id = materia.video.split('v=')[-1].split('&')[0] if 'youtube.com/watch' in materia.video else materia.video.split('/')[-1].split('?')[0] %}
+
+                          <iframe
+                              src="https://www.youtube.com/embed/{{ video_id }}"
+                              title="Vídeo sobre {{ materia.titulo }}"
+                              allowfullscreen>
+                          </iframe>
+
+                      {% else %}
+
+                          <video controls preload="metadata">
+                              <source src="{{ url_for('static', filename='uploads/' + materia.video) }}">
+                              Seu navegador não suporta vídeos.
+                          </video>
+
+                      {% endif %}
+
+                  </div>
+              </section>
+          {% endif %}
+
+          <div class="voltar-materias">
+              {% if session.get("usuario_tipo") == "admin" %}
+                  <a href="{{ url_for('main.listar_materias', id=materia.id) }}">
+                      ← Voltar para lista de matérias
+                  </a>
+              {% endif %}
+
+              <a href="/#patrimonios">
+                  ← Voltar
+              </a>
+          </div>
+      </div>
+
+      <!-- QUIZ DA MATÉRIA -->
+        {% if materia.perguntas|length == 3 %}
+        <section class="container my-5" id="quiz-materia">
+
+            <div class="card shadow-sm border-0">
+                <div class="card-body p-4">
+
+                    <h2 class="text-center mb-3">
+                        Quiz
+                    </h2>
+
+                    <p class="text-center text-muted mb-4">
+                        Teste seus conhecimentos sobre este patrimônio!
+                    </p>
+
+                    <div id="quiz-container">
+
+                        {% for p in materia.perguntas|sort(attribute='id') %}
+                        <div class="quiz-pergunta"
+                            data-correta="{{ p.correta }}"
+                            {% if loop.index != 1 %}hidden{% endif %}>
+
+                            <h5 class="mb-3">
+                                {{ loop.index }}. {{ p.enunciado }}
+                            </h5>
+
+                            <div class="d-grid gap-2">
+
+                                <button type="button"
+                                        class="btn btn-outline-secondary quiz-opcao"
+                                        data-letra="A">
+                                    A) {{ p.alternativa_a }}
+                                </button>
+
+                                <button type="button"
+                                        class="btn btn-outline-secondary quiz-opcao"
+                                        data-letra="B">
+                                    B) {{ p.alternativa_b }}
+                                </button>
+
+                                <button type="button"
+                                        class="btn btn-outline-secondary quiz-opcao"
+                                        data-letra="C">
+                                    C) {{ p.alternativa_c }}
+                                </button>
+
+                            </div>
+
+                            <div class="quiz-feedback mt-3"></div>
+
+                        </div>
+                        {% endfor %}
+
+                    </div>
+
+                    <div class="text-center mt-4">
+
+                        <button id="quiz-proxima"
+                                class="btn btn-success"
+                                disabled>
+                            Próxima pergunta
+                        </button>
+
+                    </div>
+
+                    <div id="quiz-resultado"
+                        class="text-center mt-4"
+                        hidden>
+                    </div>
+
                 </div>
-            {% endif %}
-
-            <div class="texto-materia">
-                <p>{{ materia.texto }}</p>
             </div>
 
-            <div class="voltar-materias">
-                {% if session.get("usuario_tipo") == "admin" %}
-                    
-                        <a href="{{ url_for('main.listar_materias', id=materia.id) }}">
-                            ← Voltar para lista de matérias
-                        </a>
-                {% endif %}
-                <a href="/#patrimonios">
-                    ← Voltar
-                </a>
-            </div>
-            
-        </div>
-    </main>
+        </section>
+        {% endif %}
+  </main>
+
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
-
+    <script src="{{ url_for('static', filename='scripts.js') }}"></script>
 
 </body>
 

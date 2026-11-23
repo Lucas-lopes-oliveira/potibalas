@@ -1,154 +1,193 @@
 <!DOCTYPE html>
 <html lang="pt-br">
-
 <head>
-
     <meta charset="UTF-8">
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Cadastrar matéria - Potibala's</title>
+    <title>Cadastrar matéria - Preservação do Patrimônio Histórico Local do RN</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="../static/css/style.css">
-
 </head>
-
 
 <body>
     <nav class="navbar navbar-expand-lg navbarp">
-      <div class="container">
+        <div class="container">
+            <a class="navbar-brand logo-navbar" href="/">Preservação do Patrimônio</a>
 
-        <a class="navbar-brand logo-navbar" href="/">
-          Potibala's
-        </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Abrir menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
 
-        <button 
-          class="navbar-toggler" 
-          type="button" 
-          data-bs-toggle="collapse" 
-          data-bs-target="#navbarSupportedContent"
-          aria-controls="navbarSupportedContent" 
-          aria-expanded="false" 
-          aria-label="Abrir menu">
-          <span class="navbar-toggler-icon"></span>
-        </button>
-
-        <div class="collapse navbar-collapse ms-auto" id="navbarSupportedContent">
-
-          <ul class="navbar-nav mb-2 mb-lg-0 ms-auto">
-
-            <li class="nav-item">
-              <a class="nav-link active" href="/">Início</a>
-            </li>
-
-            <li class="nav-item">
-              <a class="nav-link" href="/#patrimonios">Patrimônios</a>
-            </li>
-
-            <li class="nav-item">
-              <a class="nav-link" href="/quiz">Quiz</a>
-            </li>
-
-            <li class="nav-item">
-              <a class="nav-link" href="#sobre">Sobre o projeto</a>
-            </li>
-
-          </ul>
-
+            <div class="collapse navbar-collapse ms-auto" id="navbarSupportedContent">
+                <ul class="navbar-nav mb-2 mb-lg-0 ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="/">Início</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/#patrimonios">Patrimônios</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#sobre">Sobre o projeto</a></li>
+                </ul>
+            </div>
         </div>
-      </div>
     </nav>
 
-
     <main class="container py-5">
-
         <div class="col-md-8 mx-auto">
+            <h1 class="mb-4">Cadastrar matéria</h1>
 
-            <h1 class="mb-4">
-                Cadastrar matéria
-            </h1>
+            <form action="{{ url_for('main.criar_materia') }}" method="POST" enctype="multipart/form-data">
 
-
-            <form 
-                action="{{ url_for('main.criar_materia') }}"
-                method="POST" enctype="multipart/form-data">
+                <!-- DADOS DA MATÉRIA -->
 
                 <div class="mb-3">
-
-                    <label class="form-label">
-                        Título
-                    </label>
-
-                    <input 
-                        type="text"
-                        name="titulo"
-                        class="form-control"
-                        required
-                    >
-
+                    <label class="form-label">Título</label>
+                    <input type="text" name="titulo" class="form-control" required>
                 </div>
-                
+
                 <div class="mb-3">
-
-                    <label class="form-label">
-                        Categoria
-                    </label>
-
+                    <label class="form-label">Categoria</label>
                     <select name="categoria" class="form-select" required>
                         <option value="">Selecione uma categoria</option>
                         <option value="História">História</option>
                         <option value="Cultura">Cultura</option>
                     </select>
-
                 </div>
 
                 <div class="mb-3">
+                    <label class="form-label">Imagem de destaque</label>
+                    <input type="file" class="form-control" name="imagem" accept="image/jpeg,image/png,image/webp">
+                    <small class="text-muted">Formatos: JPG, PNG e WEBP.</small>
+                </div>
 
-                    <label class="form-label">
-                        Imagem
-                    </label>
+                <!-- VÍDEO -->
 
-                    <input type="file" class="form-control" name="imagem" accept="image/*">
+                <div class="mb-3">
+                    <label class="form-label">Vídeo (opcional)</label>
 
+                    <select id="tipo_video" class="form-select">
+                        <option value="">Selecione como deseja adicionar o vídeo</option>
+                        <option value="upload">Enviar arquivo do computador</option>
+                        <option value="link">Inserir link do YouTube</option>
+                    </select>
+
+                    <div id="campo_upload" class="mt-3" style="display: none;">
+                        <label class="form-label">Selecione o vídeo</label>
+                        <input type="file" name="video" class="form-control" accept=".mp4,.webm,.mov">
+                    </div>
+
+                    <div id="campo_link" class="mt-3" style="display: none;">
+                        <label class="form-label">Link do YouTube</label>
+                        <input type="url" name="video_link" class="form-control" placeholder="https://www.youtube.com/watch?v=...">
+                    </div>
+
+                    <div class="mt-3">
+                        <label class="form-label">Legenda do vídeo</label>
+                        <input type="text" name="legenda_video" class="form-control" placeholder="Digite uma legenda para o vídeo">
+                    </div>
+                </div>
+
+                <!-- ÁUDIO -->
+
+                <div class="mb-3">
+                    <label class="form-label">Áudio</label>
+                    <input type="file" class="form-control" name="audio" accept="audio/mpeg,audio/wav,audio/ogg,audio/mp4">
+                    <small class="text-muted">Formatos: MP3, WAV, OGG e M4A.</small>
                 </div>
 
                 <div class="mb-3">
-
-                    <label class="form-label">
-                        Texto
-                    </label>
-
-                    <textarea 
-                        name="texto"
-                        class="form-control"
-                        rows="8"
-                        required>
-                    </textarea>
-
+                    <label class="form-label">Legenda do áudio</label>
+                    <input type="text" name="legenda_audio" class="form-control" placeholder="Digite uma legenda para o áudio">
                 </div>
 
-                <button 
-                    type="submit"
-                    class="btn btn-success">
+                <!-- TEXTO -->
 
+                <div class="mb-3">
+                    <label class="form-label">Texto</label>
+                    <textarea name="texto" class="form-control" rows="8" required></textarea>
+                </div>
+
+                <!-- QUIZ -->
+
+                <hr class="my-4">
+
+                <h2 class="mb-3">Quiz da matéria</h2>
+
+                <p class="text-muted">
+                    Cadastre três perguntas, cada uma com três alternativas e uma resposta correta.
+                </p>
+
+                {% for i in range(1, 4) %}
+
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <strong>Pergunta {{ i }}</strong>
+                        </div>
+
+                        <div class="card-body">
+
+                            <div class="mb-3">
+                                <label class="form-label">Enunciado</label>
+                                <textarea name="pergunta_{{ i }}" class="form-control" rows="2" required></textarea>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Alternativa A</label>
+                                <input type="text" name="alternativa_a_{{ i }}" class="form-control" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Alternativa B</label>
+                                <input type="text" name="alternativa_b_{{ i }}" class="form-control" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Alternativa C</label>
+                                <input type="text" name="alternativa_c_{{ i }}" class="form-control" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Resposta correta</label>
+                                <select name="correta_{{ i }}" class="form-select" required>
+                                    <option value="">Selecione a alternativa correta</option>
+                                    <option value="A">Alternativa A</option>
+                                    <option value="B">Alternativa B</option>
+                                    <option value="C">Alternativa C</option>
+                                </select>
+                            </div>
+
+                        </div>
+                    </div>
+
+                {% endfor %}
+
+                <!-- BOTÕES -->
+
+                <button type="submit" class="btn btn-success">
                     Cadastrar matéria
-
                 </button>
 
-
-                <a 
-                    href="{{ url_for('main.listar_materias') }}"
-                    class="btn btn-secondary">
-
+                <a href="{{ url_for('main.listar_materias') }}" class="btn btn-secondary">
                     Cancelar
                 </a>
+
             </form>
         </div>
     </main>
-    
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
 
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        const tipoVideo = document.getElementById("tipo_video");
+        const campoUpload = document.getElementById("campo_upload");
+        const campoLink = document.getElementById("campo_link");
+
+        tipoVideo.addEventListener("change", function () {
+            campoUpload.style.display = "none";
+            campoLink.style.display = "none";
+
+            if (this.value === "upload") {
+                campoUpload.style.display = "block";
+            } else if (this.value === "link") {
+                campoLink.style.display = "block";
+            }
+        });
+    </script>
 </body>
-
 </html>

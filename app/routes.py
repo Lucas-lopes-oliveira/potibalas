@@ -1,15 +1,46 @@
 from flask import Blueprint, current_app, render_template, url_for, redirect, request
-from .models import Materia, Usuario,db
-import os
+from .models import Materia, Pergunta, Usuario, db 
+import uuid
 from werkzeug.security import generate_password_hash, check_password_hash
+from werkzeug.utils import secure_filename
 from flask import session
 
 
 main = Blueprint("main", __name__)
 
+# Função para verificar se o usuário é admin
 def somente_admin():
     if session.get("usuario_tipo") != "admin":
         return "Acesso negado. Apenas administradores podem acessar esta página.", 403
+
+    
+# Função para salvar arquivos
+def salvar_arquivo(arquivo, pasta, extensoes_permitidas):
+
+    if not arquivo or not arquivo.filename:
+        return None
+
+    nome_original = secure_filename(arquivo.filename)
+    extensao = os.path.splitext(nome_original)[1].lower()
+
+    if extensao not in extensoes_permitidas:
+        return None
+
+    nome_arquivo = f"{uuid.uuid4().hex}{extensao}"
+
+    caminho_pasta = os.path.join(
+        current_app.config["UPLOAD_FOLDER"],
+        pasta
+    )
+
+    os.makedirs(caminho_pasta, exist_ok=True)
+
+    arquivo.save(os.path.join(caminho_pasta, nome_arquivo))
+
+    if pasta:
+        return f"{pasta}/{nome_arquivo}"
+
+    return nome_arquivo
 
 #Homepage 
 @main.route("/")
@@ -65,6 +96,8 @@ def listar_materias():
 
 
 # CRIAR MATERIA
+
+# CRIAR MATERIA
 @main.route("/materias/criar", methods=["GET", "POST"])
 def criar_materia():
 
@@ -72,32 +105,71 @@ def criar_materia():
     if acesso:
         return acesso
 
-
     if request.method == "POST":
 
         titulo = request.form["titulo"]
         categoria = request.form["categoria"]
-        imagem = request.files.get("imagem")
         texto = request.form["texto"]
 
-        nome_imagem = None
+        imagem = salvar_arquivo(
+            request.files.get("imagem"),
+            "",
+            {".jpg", ".jpeg", ".png", ".webp"}
+        )
 
-        if imagem and imagem.filename:
-            nome_imagem = imagem.filename
+        video_upload = request.files.get("video")
+        video_link = request.form.get("video_link", "").strip()
 
-            caminho = os.path.join(
-                current_app.config["UPLOAD_FOLDER"],
-                nome_imagem
+        if video_upload and video_upload.filename:
+            video = salvar_arquivo(
+                video_upload,
+                "videos",
+                {".mp4", ".webm", ".mov"}
             )
+        elif video_link:
+            video = video_link
+        else:
+            video = None
 
-            imagem.save(caminho)
+        audio = salvar_arquivo(
+            request.files.get("audio"),
+            "audios",
+            {".mp3", ".wav", ".ogg", ".m4a"}
+        )
+
+        legenda_video = request.form.get(
+            "legenda_video", ""
+        ).strip()
+
+        legenda_audio = request.form.get(
+            "legenda_audio", ""
+        ).strip()
 
         nova_materia = Materia(
             titulo=titulo,
             categoria=categoria,
-            imagem=nome_imagem,
+            imagem=imagem,
+            video=video,
+            legenda_video=legenda_video,
+            audio=audio,
+            legenda_audio=legenda_audio,
             texto=texto
         )
+
+        # Cadastrar as 3 perguntas
+        for i in range(1, 4):
+
+            pergunta = Pergunta(
+                enunciado=request.form[f"pergunta_{i}"],
+
+                alternativa_a=request.form[f"alternativa_a_{i}"],
+                alternativa_b=request.form[f"alternativa_b_{i}"],
+                alternativa_c=request.form[f"alternativa_c_{i}"],
+
+                correta=request.form[f"correta_{i}"]
+            )
+
+            nova_materia.perguntas.append(pergunta)
 
         db.session.add(nova_materia)
         db.session.commit()
@@ -107,7 +179,10 @@ def criar_materia():
     return render_template("cadastrar_materia.html")
 
 
+
 # EDITAR MATERIA    
+
+# EDITAR MATERIA
 @main.route("/materias/editar/<int:id>", methods=["GET", "POST"])
 def editar_materia(id):
 
@@ -123,18 +198,85 @@ def editar_materia(id):
         materia.categoria = request.form["categoria"]
         materia.texto = request.form["texto"]
 
-        imagem = request.files.get("imagem")
+        materia.legenda_video = request.form.get(
+            "legenda_video", ""
+        ).strip()
 
-        if imagem and imagem.filename:
-            nome_imagem = imagem.filename
-            caminho = os.path.join(
-                current_app.config["UPLOAD_FOLDER"],
-                nome_imagem
+        materia.legenda_audio = request.form.get(
+            "legenda_audio", ""
+        ).strip()
+
+        # IMAGEM
+        imagem = salvar_arquivo(
+            request.files.get("imagem"),
+            "",
+            {".jpg", ".jpeg", ".png", ".webp"}
+        )
+
+        if imagem:
+            materia.imagem = imagem
+
+        # VÍDEO
+        video_upload = request.files.get("video")
+        video_link = request.form.get("video_link", "").strip()
+
+        if video_upload and video_upload.filename:
+
+            video = salvar_arquivo(
+                video_upload,
+                "videos",
+                {".mp4", ".webm", ".mov"}
             )
 
-            imagem.save(caminho)
-            materia.imagem = nome_imagem
+            if video:
+                materia.video = video
 
+        elif video_link:
+            materia.video = video_link
+
+        # ÁUDIO
+        audio = salvar_arquivo(
+            request.files.get("audio"),
+            "audios",
+            {".mp3", ".wav", ".ogg", ".m4a"}
+        )
+
+        if audio:
+            materia.audio = audio
+
+        # PERGUNTAS
+        perguntas = sorted(materia.perguntas, key=lambda p: p.id)
+
+        # Garantir exatamente 3 perguntas
+        while len(perguntas) < 3:
+            nova_pergunta = Pergunta(
+                materia_id=materia.id,
+                enunciado="",
+                alternativa_a="",
+                alternativa_b="",
+                alternativa_c="",
+                correta="A"
+            )
+
+            db.session.add(nova_pergunta)
+            perguntas.append(nova_pergunta)
+
+        while len(perguntas) > 3:
+            pergunta_excedente = perguntas.pop()
+            db.session.delete(pergunta_excedente)
+
+        # Atualizar as 3 perguntas
+        for i in range(1, 4):
+
+            pergunta = perguntas[i - 1]
+
+            pergunta.enunciado = request.form[f"pergunta_{i}"]
+
+            pergunta.alternativa_a = request.form[f"alternativa_a_{i}"]
+            pergunta.alternativa_b = request.form[f"alternativa_b_{i}"]
+            pergunta.alternativa_c = request.form[f"alternativa_c_{i}"]
+
+            pergunta.correta = request.form[f"correta_{i}"]
 
         db.session.commit()
 
@@ -161,10 +303,6 @@ def excluir_materia(id):
 
     return redirect(url_for("main.listar_materias"))
 
-#Rota quiz
-@main.route("/quiz")
-def quiz():
-    return render_template("quiz.html")
 
 #listar usuários
 @main.route("/usuarios")
