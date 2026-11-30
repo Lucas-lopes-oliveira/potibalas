@@ -94,9 +94,6 @@ def listar_materias():
 
     return render_template("materias.html", materias=materias)
 
-
-# CRIAR MATERIA
-
 # CRIAR MATERIA
 @main.route("/materias/criar", methods=["GET", "POST"])
 def criar_materia():
@@ -153,7 +150,8 @@ def criar_materia():
             legenda_video=legenda_video,
             audio=audio,
             legenda_audio=legenda_audio,
-            texto=texto
+            texto=texto,
+            autor_id=session['usuario_id']
         )
 
         # Cadastrar as 3 perguntas

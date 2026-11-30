@@ -13,6 +13,8 @@ class Materia(db.Model):
     texto = db.Column(db.Text)
     legenda_video = db.Column(db.String(300), nullable=True)
     legenda_audio = db.Column(db.String(300), nullable=True)
+    autor_id = db.Column(db.Integer, db.ForeignKey('usuario.id'))
+    autor = db.relationship('Usuario', backref='materias')
 
     perguntas = db.relationship(
         "Pergunta",

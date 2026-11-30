@@ -878,6 +878,15 @@ body {
     display: block;
 }
 
+.autoria {
+    margin-top: 40px;
+    padding-top: 15px;
+    border-top: 1px solid #ddd;
+    color: #666;
+    font-size: 14px;
+    text-align: right;
+}
+
 
 
 
