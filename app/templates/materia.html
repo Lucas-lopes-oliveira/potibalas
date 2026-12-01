@@ -140,17 +140,7 @@
               </section>
           {% endif %}
 
-          <div class="voltar-materias">
-              {% if session.get("usuario_tipo") == "admin" %}
-                  <a href="{{ url_for('main.listar_materias', id=materia.id) }}">
-                      ← Voltar para lista de matérias
-                  </a>
-              {% endif %}
-
-              <a href="/#patrimonios">
-                  ← Voltar
-              </a>
-          </div>
+          
       </div>
 
       <!-- QUIZ DA MATÉRIA -->
@@ -237,6 +227,18 @@
                 </small>
             </div>
         </section>
+
+        <div class="voltar-materias">
+              {% if session.get("usuario_tipo") == "admin" %}
+                  <a href="{{ url_for('main.listar_materias', id=materia.id) }}">
+                      ← Voltar para lista de matérias
+                  </a>
+              {% endif %}
+
+              <a href="/#patrimonios">
+                  ← Voltar
+              </a>
+        </div>
 
         </main>
 
