@@ -16,7 +16,7 @@
 
         <a class="navbar-brand logo-navbar" href="/">
           <img src="../static/uploads/Logotipo.webp" 
-          alt="Logo do site Potibala's" 
+          alt="Logo do site PREPAHI" 
           class="logo-img-navbar">
           PREPAHI
         </a>
@@ -97,6 +97,46 @@
 
         </div>
     </main>
+    <footer class="rodape">
+        <div class="rodape__grade">
+          <div class="rodape__coluna">
+            <p class="rodape__marca">PREPAHI</p>
+            <p class="rodape__desc">
+              Um projeto para conhecer, valorizar e preservar a história e os
+              patrimônios culturais do Rio Grande do Norte.
+            </p>
+          </div>
+
+          <nav class="rodape__coluna" aria-label="Navegação do rodapé">
+            <h3 class="rodape__titulo">Navegue</h3>
+            <ul class="rodape__lista">
+              <li class="rodape__item"><a class="rodape__link" href="/">Início</a></li>
+              <li class="rodape__item"><a class="rodape__link" href="/#patrimonios">Patrimônios</a></li>
+              <li class="rodape__item"><a class="rodape__link" href="/quiz">Quiz</a></li>
+              <li class="rodape__item"><a class="rodape__link" href="#sobre">Sobre o projeto</a></li>
+            </ul>
+          </nav>
+
+          <div class="rodape__coluna">
+            <h3 class="rodape__titulo">Sua conta</h3>
+            <ul class="rodape__lista">
+              {% if session.get("usuario_id") %}
+                    <li><a href="{{ url_for('main.area_usuario') }}" class="rodape__link">Minha conta</a></li>
+                {% else %}
+                    <li><a href="{{ url_for('main.login') }}" class="rodape__link">Entrar</a></li>
+                {% endif %}
+
+                {% if not session.get("usuario_id") %}
+                    <li><a href="{{ url_for('main.criar_usuario') }}" class="rodape__link">Criar Conta</a></li>
+                {% endif %}
+            </ul>
+          </div>
+        </div>
+
+        <div class="rodape__base">
+          © <span class="rodape__ano" id="ano">2026</span> PREPAHI. Todos os direitos reservados.
+        </div>
+    </footer>
 
 
 

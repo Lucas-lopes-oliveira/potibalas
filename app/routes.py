@@ -174,11 +174,7 @@ def criar_materia():
 
         return redirect(url_for("main.listar_materias"))
 
-    return render_template("cadastrar_materia.html")
-
-
-
-# EDITAR MATERIA    
+    return render_template("cadastrar_materia.html")  
 
 # EDITAR MATERIA
 @main.route("/materias/editar/<int:id>", methods=["GET", "POST"])
