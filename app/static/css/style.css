@@ -6,11 +6,22 @@
     box-sizing: border-box;
 }
 
-body {
+html, body {
+    min-height: 100%;
     margin: 0;
     background-color: #f4f1e8;
     color: #29251f;
     font-family: Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
 }
 
 
@@ -978,7 +989,25 @@ body {
 }
 
 
+.texto-login {
+    text-align: center;
+    margin-top: 20px;
+    margin-bottom: 0;
+    font-size: 14px;
+    color: #555;
+}
 
+.texto-login a {
+    color: #9b7435;
+    font-weight: bold;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.texto-login a:hover {
+    color: #6f5125;
+    text-decoration: underline;
+}
 
 
 /* ==================================================
