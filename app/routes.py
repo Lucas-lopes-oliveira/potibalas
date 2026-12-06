@@ -318,14 +318,25 @@ def listar_usuarios():
     )
 
 #criar usuário
+
 @main.route("/usuarios/criar", methods=["GET", "POST"])
 def criar_usuario():
+
+    erro_email = False
 
     if request.method == "POST":
         nome = request.form["nome"]
         email = request.form["email"]
         senha = request.form["senha"]
-        
+
+        # Verifica se o e-mail já está cadastrado
+        usuario_existente = Usuario.query.filter_by(email=email).first()
+
+        if usuario_existente:
+            return render_template(
+                "usuarios/cadastrar.html",
+                erro_email=True
+            )
 
         senha_hash = generate_password_hash(senha)
 

@@ -888,6 +888,94 @@ body {
 }
 
 
+/* CADASTRO */
+
+.pagina-cadastro {
+    background-color: #f4f1e8;
+    min-height: 100vh;
+}
+
+.cadastro-container {
+    min-height: 80vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+.cadastro-card {
+    width: 100%;
+    max-width: 420px;
+    background: #fffefa;
+    padding: 35px;
+    border-radius: 12px;
+    border: 1px solid #e8e4d9;
+    box-shadow: 0 8px 25px rgba(31, 42, 36, 0.06);
+}
+
+.cadastro-card h2 {
+    color: #1f2a24;
+    font-family: Georgia, serif;
+    font-size: 26px;
+    margin-bottom: 5px;
+}
+
+.cadastro-card p {
+    color: #88877e;
+    font-size: 13px;
+    margin-bottom: 28px;
+}
+
+.cadastro-card .form-label {
+    color: #303b33;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.cadastro-card .form-control,
+.cadastro-card .form-select {
+    height: 45px;
+    border: 1px solid #deded4;
+    border-radius: 7px;
+    background-color: #faf9f5;
+    font-size: 14px;
+}
+
+.cadastro-card .form-control:focus,
+.cadastro-card .form-select:focus {
+    border-color: #9b7435;
+    box-shadow: 0 0 0 3px rgba(155, 116, 53, 0.10);
+}
+
+.btn-cadastrar {
+    width: 100%;
+    height: 45px;
+    margin-top: 10px;
+    background-color: #1f2a24;
+    color: #e6c27a;
+    border: none;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.btn-cadastrar:hover {
+    background-color: #35483b;
+    color: #fff;
+}
+
+@media (max-width: 576px) {
+    .cadastro-card {
+        padding: 25px 22px;
+    }
+}
+.erro-email {
+    display: block;
+    color: #c0392b;
+    font-size: 12px;
+    margin-top: 6px;
+}
 
 
 
